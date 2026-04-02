@@ -97,16 +97,6 @@ A fully automated deployment of a small e-commerce web application on **AWS ECS 
 └── README.md
 ```
 
-### Why this structure?
-
-| Practice | Benefit |
-|----------|---------|
-| **Modules** separate networking, compute, IAM, CI/CD | Each module is independently testable and reusable across environments |
-| **`envs/dev/` root config** wires modules together | Adding `envs/prod/` costs 4 files — no module code changes needed |
-| **`terraform.tfvars`** per environment | Values differ per env; no code change required |
-| **`provider` default_tags** in root only | All resources tagged `Project`, `Environment`, `ManagedBy` automatically |
-| **S3 remote backend** (commented, ready to enable) | Team-safe state with locking via DynamoDB |
-
 ---
 
 ## Prerequisites
@@ -155,42 +145,6 @@ The script will:
 5. Print the URL + HTTP health check result
 
 Total time: **~8–12 minutes**
-
----
-
-## Manual Deployment
-
-```bash
-# 1. Init and apply from the dev environment
-terraform -chdir=envs/dev init
-terraform -chdir=envs/dev apply -auto-approve
-
-# 2. Package source (Windows)
-python -c "
-import zipfile, os
-with zipfile.ZipFile('source.zip', 'w', zipfile.ZIP_DEFLATED) as z:
-    [z.write(os.path.join(d,f)) for d,_,fs in os.walk('app') for f in fs]
-    z.write('Dockerfile'); z.write('buildspec.yml')
-"
-
-# 3. Upload and build
-S3=$(terraform -chdir=envs/dev output -raw s3_source_bucket)
-CB=$(terraform -chdir=envs/dev output -raw codebuild_project_name)
-aws s3 cp source.zip s3://$S3/source.zip
-BUILD_ID=$(aws codebuild start-build --project-name $CB --query 'build.id' --output text)
-
-# 4. Watch build
-aws codebuild batch-get-builds --ids $BUILD_ID \
-  --query 'builds[0].{Status:buildStatus,Phase:currentPhase}' --output table
-
-# 5. Redeploy ECS
-CLUSTER=$(terraform -chdir=envs/dev output -raw ecs_cluster_name)
-SERVICE=$(terraform -chdir=envs/dev output -raw ecs_service_name)
-aws ecs update-service --cluster $CLUSTER --service $SERVICE --force-new-deployment
-
-# 6. Get URL
-terraform -chdir=envs/dev output website_url
-```
 
 ---
 
@@ -251,16 +205,6 @@ Edit `envs/dev/terraform.tfvars` to change environment settings:
 | `task_cpu` | `256` | Fargate vCPU units |
 | `task_memory` | `512` | Fargate memory (MiB) |
 | `log_retention_days` | `7` | CloudWatch log retention |
-
----
-
-## Adding a New Environment (e.g. prod)
-
-```bash
-cp -r envs/dev envs/prod
-# Edit envs/prod/terraform.tfvars — change project_name, desired_count, etc.
-bash scripts/deploy.sh prod
-```
 
 ---
 
