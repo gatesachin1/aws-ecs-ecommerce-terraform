@@ -1,0 +1,22 @@
+# Terraform
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate
+terraform.tfstate.backup
+*.tfplan
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Secrets / local values — never commit these
+*.tfvars.local
+secrets.tfvars
+
+# Build artifacts
+source.zip
+
+# OS
+.DS_Store
+Thumbs.db

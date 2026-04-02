@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEasy - Your Online Store</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; color: #333; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: white;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { font-size: 1.8rem; font-weight: 700; letter-spacing: 1px; }
+    .logo span { color: #e94560; }
+    nav a { color: #ccc; text-decoration: none; margin-left: 1.5rem; font-size: 0.95rem; transition: color 0.2s; }
+    nav a:hover { color: #e94560; }
+    .cart-btn {
+      background: #e94560; color: white; border: none; padding: 0.5rem 1.2rem;
+      border-radius: 20px; cursor: pointer; font-size: 0.9rem; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .cart-btn:hover { background: #c73652; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: white;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+    .hero h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+    .hero h1 span { color: #e94560; }
+    .hero p { font-size: 1.1rem; color: #aaa; margin-bottom: 2rem; }
+    .hero-btn {
+      background: #e94560; color: white; padding: 0.8rem 2rem;
+      border: none; border-radius: 25px; font-size: 1rem; font-weight: 600;
+      cursor: pointer; transition: transform 0.2s, background 0.2s; text-decoration: none; display: inline-block;
+    }
+    .hero-btn:hover { background: #c73652; transform: translateY(-2px); }
+
+    /* Banner */
+    .banner {
+      background: #e94560; color: white; text-align: center;
+      padding: 0.6rem; font-size: 0.9rem; font-weight: 500;
+    }
+
+    /* Section */
+    .section { padding: 3rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .section-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .section-subtitle { color: #777; margin-bottom: 2rem; font-size: 0.95rem; }
+    .divider { width: 50px; height: 3px; background: #e94560; margin-bottom: 1rem; border-radius: 2px; }
+
+    /* Product Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+    .product-img {
+      width: 100%; height: 200px; object-fit: cover;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .product-img.bg1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .product-img.bg2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .product-img.bg3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .product-img.bg4 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+    .product-img.bg5 { background: linear-gradient(135deg, #fa709a, #fee140); }
+    .product-img.bg6 { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+    .product-info { padding: 1.2rem; }
+    .product-category { font-size: 0.75rem; color: #e94560; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .product-name { font-size: 1rem; font-weight: 600; margin: 0.3rem 0; }
+    .product-rating { color: #f59e0b; font-size: 0.85rem; margin-bottom: 0.5rem; }
+    .product-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 0.8rem; }
+    .price { font-size: 1.2rem; font-weight: 700; color: #1a1a2e; }
+    .price .original { font-size: 0.85rem; color: #999; text-decoration: line-through; margin-left: 0.4rem; font-weight: 400; }
+    .add-btn {
+      background: #1a1a2e; color: white; border: none; padding: 0.5rem 1rem;
+      border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .add-btn:hover { background: #e94560; }
+    .badge {
+      background: #e94560; color: white; font-size: 0.7rem; font-weight: 700;
+      padding: 0.2rem 0.5rem; border-radius: 4px; margin-left: 0.4rem; vertical-align: middle;
+    }
+
+    /* Categories */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+    .cat-card {
+      background: white; border-radius: 12px; padding: 1.5rem 1rem;
+      text-align: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cat-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+    .cat-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .cat-name { font-size: 0.9rem; font-weight: 600; color: #333; }
+    .cat-count { font-size: 0.75rem; color: #999; }
+
+    /* Stats */
+    .stats { background: linear-gradient(135deg, #1a1a2e, #0f3460); color: white; padding: 3rem 2rem; }
+    .stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+    .stat-number { font-size: 2rem; font-weight: 700; color: #e94560; }
+    .stat-label { font-size: 0.9rem; color: #aaa; margin-top: 0.3rem; }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: white; padding: 2rem; border-radius: 12px; text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .feature-title { font-weight: 700; margin-bottom: 0.5rem; }
+    .feature-desc { color: #777; font-size: 0.9rem; line-height: 1.5; }
+
+    /* Newsletter */
+    .newsletter { background: #e94560; color: white; text-align: center; padding: 3rem 2rem; }
+    .newsletter h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .newsletter p { color: rgba(255,255,255,0.85); margin-bottom: 1.5rem; }
+    .newsletter-form { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
+    .newsletter-form input {
+      padding: 0.7rem 1.5rem; border-radius: 25px; border: none; outline: none;
+      font-size: 0.95rem; width: 300px;
+    }
+    .newsletter-form button {
+      background: #1a1a2e; color: white; border: none; padding: 0.7rem 1.5rem;
+      border-radius: 25px; cursor: pointer; font-weight: 600; font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .newsletter-form button:hover { background: #0f3460; }
+
+    /* Footer */
+    footer {
+      background: #1a1a2e; color: #aaa; padding: 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer .footer-brand { font-size: 1.2rem; font-weight: 700; color: white; }
+    footer .footer-brand span { color: #e94560; }
+    footer a { color: #aaa; text-decoration: none; margin: 0 0.5rem; font-size: 0.85rem; }
+    footer a:hover { color: #e94560; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: #1a1a2e; color: white; padding: 1rem 1.5rem;
+      border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transform: translateY(100px); opacity: 0; transition: all 0.3s;
+      z-index: 1000; font-size: 0.9rem;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast span { color: #e94560; font-weight: 700; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.8rem; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="banner">Free shipping on orders over $50! Use code <strong>FREESHIP</strong> at checkout.</div>
+
+<header>
+  <div class="logo">Shop<span>Easy</span></div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">Categories</a>
+    <a href="#">Deals</a>
+    <a href="#">About</a>
+  </nav>
+  <button class="cart-btn" onclick="toggleCart()">&#128722; Cart (<span id="cart-count">0</span>)</button>
+</header>
+
+<section class="hero">
+  <h1>Shop the <span>Latest</span> Trends</h1>
+  <p>Discover thousands of products at unbeatable prices. Quality guaranteed.</p>
+  <a href="#products" class="hero-btn">Shop Now &rarr;</a>
+</section>
+
+<!-- Categories -->
+<div style="background: white; padding: 2rem 0;">
+  <div class="section" style="padding-top: 1rem; padding-bottom: 1rem;">
+    <div class="section-title">Browse Categories</div>
+    <div class="divider"></div>
+    <p class="section-subtitle">Find exactly what you're looking for</p>
+    <div class="categories-grid">
+      <div class="cat-card"><div class="cat-icon">📱</div><div class="cat-name">Electronics</div><div class="cat-count">324 items</div></div>
+      <div class="cat-card"><div class="cat-icon">👗</div><div class="cat-name">Fashion</div><div class="cat-count">891 items</div></div>
+      <div class="cat-card"><div class="cat-icon">🏠</div><div class="cat-name">Home & Living</div><div class="cat-count">456 items</div></div>
+      <div class="cat-card"><div class="cat-icon">💄</div><div class="cat-name">Beauty</div><div class="cat-count">213 items</div></div>
+      <div class="cat-card"><div class="cat-icon">⚽</div><div class="cat-name">Sports</div><div class="cat-count">178 items</div></div>
+      <div class="cat-card"><div class="cat-icon">📚</div><div class="cat-name">Books</div><div class="cat-count">567 items</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Products -->
+<div id="products">
+  <div class="section">
+    <div class="section-title">Featured Products <span class="badge">HOT</span></div>
+    <div class="divider"></div>
+    <p class="section-subtitle">Handpicked deals just for you</p>
+    <div class="products-grid">
+      <div class="product-card" onclick="addToCart('Wireless Headphones')">
+        <div class="product-img bg1">🎧</div>
+        <div class="product-info">
+          <div class="product-category">Electronics</div>
+          <div class="product-name">Premium Wireless Headphones</div>
+          <div class="product-rating">★★★★★ (4.8) <span style="color:#999">· 1,204 reviews</span></div>
+          <div class="product-footer">
+            <div class="price">$79.99 <span class="original">$129.99</span></div>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addToCart('Smart Watch')">
+        <div class="product-img bg2">⌚</div>
+        <div class="product-info">
+          <div class="product-category">Electronics</div>
+          <div class="product-name">Smart Fitness Watch Pro</div>
+          <div class="product-rating">★★★★☆ (4.5) <span style="color:#999">· 856 reviews</span></div>
+          <div class="product-footer">
+            <div class="price">$149.99 <span class="original">$199.99</span></div>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addToCart('Running Shoes')">
+        <div class="product-img bg3">👟</div>
+        <div class="product-info">
+          <div class="product-category">Sports</div>
+          <div class="product-name">UltraBoost Running Shoes</div>
+          <div class="product-rating">★★★★★ (4.9) <span style="color:#999">· 2,341 reviews</span></div>
+          <div class="product-footer">
+            <div class="price">$89.99 <span class="original">$120.00</span></div>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addToCart('Laptop Stand')">
+        <div class="product-img bg4">💻</div>
+        <div class="product-info">
+          <div class="product-category">Home & Living</div>
+          <div class="product-name">Ergonomic Laptop Stand</div>
+          <div class="product-rating">★★★★☆ (4.3) <span style="color:#999">· 412 reviews</span></div>
+          <div class="product-footer">
+            <div class="price">$34.99 <span class="original">$49.99</span></div>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addToCart('Skincare Set')">
+        <div class="product-img bg5">🧴</div>
+        <div class="product-info">
+          <div class="product-category">Beauty</div>
+          <div class="product-name">Luxury Skincare Set</div>
+          <div class="product-rating">★★★★★ (4.7) <span style="color:#999">· 673 reviews</span></div>
+          <div class="product-footer">
+            <div class="price">$59.99 <span class="original">$89.99</span></div>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addToCart('Backpack')">
+        <div class="product-img bg6">🎒</div>
+        <div class="product-info">
+          <div class="product-category">Fashion</div>
+          <div class="product-name">Urban Explorer Backpack</div>
+          <div class="product-rating">★★★★☆ (4.4) <span style="color:#999">· 287 reviews</span></div>
+          <div class="product-footer">
+            <div class="price">$44.99 <span class="original">$65.00</span></div>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats">
+  <div class="stats-inner">
+    <div><div class="stat-number">50K+</div><div class="stat-label">Happy Customers</div></div>
+    <div><div class="stat-number">10K+</div><div class="stat-label">Products</div></div>
+    <div><div class="stat-number">99%</div><div class="stat-label">Satisfaction Rate</div></div>
+    <div><div class="stat-number">24/7</div><div class="stat-label">Customer Support</div></div>
+  </div>
+</div>
+
+<!-- Features -->
+<div class="section">
+  <div class="section-title">Why Choose Us?</div>
+  <div class="divider"></div>
+  <p class="section-subtitle">We make shopping simple, safe, and satisfying</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🚚</div>
+      <div class="feature-title">Fast Delivery</div>
+      <div class="feature-desc">Get your orders delivered in 2-3 business days with real-time tracking.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">Secure Payment</div>
+      <div class="feature-desc">Your payment information is always safe with 256-bit SSL encryption.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">↩️</div>
+      <div class="feature-title">Easy Returns</div>
+      <div class="feature-desc">Not satisfied? Return within 30 days, no questions asked.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎁</div>
+      <div class="feature-title">Exclusive Deals</div>
+      <div class="feature-desc">Members get access to exclusive discounts and flash sale events.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Newsletter -->
+<div class="newsletter">
+  <h2>Stay in the Loop</h2>
+  <p>Subscribe to our newsletter for exclusive deals and new arrivals.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Enter your email address" />
+    <button>Subscribe</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand">Shop<span>Easy</span></div>
+  <div>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Contact Us</a>
+    <a href="#">FAQ</a>
+  </div>
+  <div style="font-size:0.8rem;">© 2025 ShopEasy. All rights reserved. | Deployed on AWS ECS</div>
+</footer>
+
+<div class="toast" id="toast">Added <span id="toast-item"></span> to cart!</div>
+
+<script>
+  let cartCount = 0;
+  function addToCart(name) {
+    cartCount++;
+    document.getElementById('cart-count').textContent = cartCount;
+    document.getElementById('toast-item').textContent = name;
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+  function toggleCart() {
+    alert(`You have ${cartCount} item(s) in your cart.\n\nCheckout functionality coming soon!`);
+  }
+</script>
+
+</body>
+</html>
